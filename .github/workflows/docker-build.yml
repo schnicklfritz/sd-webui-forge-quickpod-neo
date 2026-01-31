@@ -42,7 +42,7 @@ jobs:
           images: ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
-            type=raw,value=cuda12.8,enable={{is_default_branch}}
+            type=raw,value=cuda13.0,enable={{is_default_branch}}
             type=sha,prefix=sha-
             type=ref,event=branch
             type=ref,event=pr
@@ -68,5 +68,5 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
-          short-description: "SD WebUI Forge Classic Neo with CUDA 12.8 for RTX 4070/Blackwell GPUs - QuickPod Optimized"
+          short-description: "SD WebUI Forge Classic Neo with CUDA 13.0 for RTX 4070/Blackwell GPUs - QuickPod Optimized"
           readme-filepath: ./README.md

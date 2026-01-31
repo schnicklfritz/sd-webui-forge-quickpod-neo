@@ -1,4 +1,4 @@
-FROM nvidia/cuda:13.1.1-cudnn-runtime-ubuntu24.04
+FROM nvidia/cuda:13.0.0-cudnn-runtime-ubuntu24.04
 
 # Prevents interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
@@ -39,8 +39,7 @@ ENV PATH="/app/venv/bin:$PATH"
 # Upgrade pip first
 RUN pip install --upgrade pip
 
-# Install EXACT PyTorch version required by Forge Classic Neo
-# torch==2.9.1+cu130 and xformers==0.0.33
+# Install PyTorch 2.9.1 with CUDA 13.0 (matches QuickPod's driver)
 RUN pip install torch==2.9.1 torchvision==0.24.1 torchaudio==2.9.1 --index-url https://download.pytorch.org/whl/cu130
 
 # Install exact xformers version
@@ -69,13 +68,13 @@ RUN chmod +x /app/scripts/*.sh
 EXPOSE 7860 7861 7862 7863 7864
 
 # Set environment variables for CUDA optimization
-ENV CUDA_HOME=/usr/local/cuda-13.1
+ENV CUDA_HOME=/usr/local/cuda-13.0
 ENV PATH="${CUDA_HOME}/bin:${PATH}"
 ENV LD_LIBRARY_PATH="${CUDA_HOME}/lib64:${LD_LIBRARY_PATH}"
 ENV PYTORCH_CUDA_ALLOC_CONF=garbage_collection_threshold:0.9,max_split_size_mb:512
 
-# Default command line args
-ENV COMMANDLINE_ARGS="--listen --port 7860 --api --xformers --medvram --no-half-vae"
+# Default command line args (RTX 4090 optimized - no medvram needed)
+ENV COMMANDLINE_ARGS="--listen --port 7860 --api --xformers --no-half-vae"
 
 # Run the WebUI
 CMD ["bash", "-c", "source venv/bin/activate && python launch.py ${COMMANDLINE_ARGS}"]

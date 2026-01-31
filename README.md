@@ -1,13 +1,13 @@
-k# SD WebUI Forge Classic Neo - QuickPod Optimized
+# SD WebUI Forge Classic Neo - QuickPod Optimized
 
 Docker image for [SD WebUI Forge Classic Neo](https://github.com/Haoming02/sd-webui-forge-classic) optimized for QuickPod.io deployment with CUDA 12.8 support for RTX 4070 and Blackwell GPUs.
 
 ## Features
 
-- **CUDA 12.8** - Latest NVIDIA GPU support (RTX 4070, 5000 series)
+- **CUDA 13.0 with cuDNN
 - **Python 3.11.9** - Required by Forge Classic Neo
-- **PyTorch Nightly** - CUDA 12.8 compatible builds
-- **xformers** - Pre-installed for memory optimization
+- **PyTorch 2.9.1+cu130
+- **xformers**: 0.0.33
 - **QuickPod Ready** - Includes `netcat-openbsd` and proper health checks
 - **Runtime Scripts** - Easy installation of optional optimizations
 
@@ -79,34 +79,3 @@ git clone https://github.com/schnicklfritz/sd-webui-forge-quickpod-neo
 cd sd-webui-forge-quickpod-neo
 docker build -t sd-webui-forge-quickpod-neo:local .
 
-## Deployment Steps
-
-1. **Commit all files to your repo:**
-
-git add .github/workflows/docker-build.yml
-git add Dockerfile
-git add .dockerignore
-git add scripts/
-git add README.md
-git commit -m "Add Docker build workflow and QuickPod scripts"
-git push origin main
-
-    GitHub Actions will automatically:
-
-        Build the Docker image
-
-        Push to Docker Hub as schnicklfritz/sd-webui-forge-quickpod-neo:latest
-
-        Also tag as cuda12.8, sha-xxxxx, etc.
-
-        Update Docker Hub description from your README
-
-    Use in QuickPod:
-
-        Docker Image: schnicklfritz/sd-webui-forge-quickpod-neo:latest
-
-        On Start Script: bash /app/scripts/startup.sh
-
-        Launch Mode: SSH Entry
-
-The workflow will trigger on every push to main, and you can also manually trigger it from the Actions tab. Your secrets are already configured, so it should work immediately!
